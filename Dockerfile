@@ -1,6 +1,3 @@
-# ---------------------------------------------------------
-# 1. Builder stage — download & extract OpenCart
-# ---------------------------------------------------------
 FROM debian:stable-slim AS builder
 
 ARG OC_VERSION=3.0.5.1
@@ -19,10 +16,7 @@ RUN curl -L -o opencart.zip \
     && mv opencart-${OC_VERSION}/upload ./upload \
     && rm -rf opencart.zip opencart-${OC_VERSION}
 
-# ---------------------------------------------------------
-# 2. Runtime stage — PHP FPM
-# ---------------------------------------------------------
-FROM php:8.6-fpm
+FROM php:8.4-fpm
 
 RUN apt-get update && apt-get install -y \
         vim \
